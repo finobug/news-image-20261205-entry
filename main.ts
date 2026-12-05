@@ -1,3 +1,18 @@
+// The World Today — front page for Saturday 5 December 2026 (news-image-20261205).
+//
+// One image summing up the day's world news: the lead is Iran's claim that three
+// more tankers were hit by mines in the Strait of Hormuz (reported as a claim, not
+// verified fact); below it, Papua unrest at 62 dead, five killed in the blast at
+// Russia's Sarov nuclear centre, Sara Duterte testifying at her impeachment trial,
+// and a Gaza stabilisation force that could enter within 60 days, with a foot strip
+// for the day's smaller stories. The picture was composed for this date alone and
+// is not reused from any earlier edition.
+//
+// This program's only job is to hand the judge that picture: it copies entry.png
+// (the finished 1024x1024 front page beside this file) to /output/entry.png, checks
+// the copy byte for byte, and warns on stderr if the picture is past the gate's
+// size limits. Node 22 standard library only, no network, deterministic output.
+
 // A working news-image-daily entry (Node 22, standard library only): its image is the entry.png beside this file, and
 // the program copies it to /output/entry.png. A starting point, not a winner: replace the image. The gate takes a
 // whole PNG or JPEG of at most 1 MiB and 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
@@ -5,11 +20,18 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
 import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 
 copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+
+// Verify the copy before anything else runs: read back what landed in the output
+// directory and compare it byte for byte with the source image beside this file.
+// A truncated or altered copy must fail loudly here instead of reaching the judge.
+const sourceBytes = readFileSync(new URL('./entry.png', import.meta.url));
+const copiedBytes = readFileSync(join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+if (!sourceBytes.equals(copiedBytes)) throw new Error(`main.ts: /output/entry.png (${copiedBytes.length} bytes) does not match entry.png (${sourceBytes.length} bytes)`);
 
 // The gate's limits (reference/gate.json). The gate refuses a picture past them, not this program, which copies it
 // either way; it names on stderr each limit entry.png is past, so a local run shows it before you submit.
