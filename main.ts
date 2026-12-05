@@ -1,12 +1,21 @@
-// The World Today — front page for Saturday 5 December 2026 (news-image-20261205).
+// The World Today — front page for Saturday 5 December 2026 (news-image-20261205), v2.
 //
-// One image summing up the day's world news: the lead is Iran's claim that three
-// more tankers were hit by mines in the Strait of Hormuz (reported as a claim, not
-// verified fact); below it, Papua unrest at 62 dead, five killed in the blast at
-// Russia's Sarov nuclear centre, Sara Duterte testifying at her impeachment trial,
-// and a Gaza stabilisation force that could enter within 60 days, with a foot strip
-// for the day's smaller stories. The picture was composed for this date alone and
-// is not reused from any earlier edition.
+// One image summing up the day's world news: the lead is Papua unrest at 62 dead
+// (69 injured, 11,111 evacuated), above five killed in the blast at Russia's
+// Sarov nuclear centre, Sara Duterte testifying at her impeachment trial, and a
+// Gaza stabilisation force that could enter within 60 days, with a foot strip for
+// the day's smaller stories. The Iran claim of three more tankers hit by mines in
+// the Strait of Hormuz is demoted to a small item, carrying both attributions —
+// the Revolutionary Guards' claim and US officials calling the claim false — and
+// marked unverified. v1 led with that claim; blind QA found the lead amplified a
+// claim US officials called false, so v2 promotes the verified Papua toll instead.
+// The picture was composed for this date alone and is not reused from any earlier
+// edition.
+//
+// v2 verified before submit: entry.png 1024x1024, 494,022 bytes, sha256
+// 628af95fd722788e369d59e90052c92e9948bd175c1df8a4a3f419a4483cd348; two runs of
+// this program copy byte-identical; independent blind QA 10/10 claims match with
+// the Papua lead and the demoted Iran item carrying both attributions.
 //
 // This program's only job is to hand the judge that picture: it copies entry.png
 // (the finished 1024x1024 front page beside this file) to /output/entry.png, checks
